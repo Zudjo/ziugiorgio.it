@@ -18,7 +18,7 @@
 /* Type scale in px, valori di Giorgio del 19/11 */
 @supports (font-size: clamp(1rem, 1vi, 1rem)) {
   :root {
-    --fs-sm: clamp(10px, -0.11vi + 10.33px, 8px);
+    --fs-sm: clamp(8px, -0.11vi + 10.33px, 10px);
     --fs-base: clamp(20px, 0.22vi + 19.33px, 24px);
     --fs-md: clamp(40px, 1.78vi + 34.67px, 72px);
     --fs-lg: clamp(80px, 7.56vi + 57.33px, 216px);
