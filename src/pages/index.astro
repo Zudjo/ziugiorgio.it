@@ -6,29 +6,286 @@ import "../styles/tokens.css";
 ---
 
 <html lang="it">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<title>Giorgio Ziu</title>
-	</head>
-	<body>
-		<h1 class="ziu-name">Giorgio Ziu</h1>
-	</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Giorgio Ziu - sviluppo web</title>
+  </head>
+  <body>
+    <div class="ziu-page">
+      <header class="ziu-top">
+        <span class="ziu-mono ziu-accent">ziugiorgio.it</span>
+        <nav aria-label="Menu">
+          <ul class="ziu-menu">
+            <li>
+              <a href="#lavori">Lavori</a>
+            </li>
+            <li>
+              <a href="#chi-sono">Chi sono</a>
+            </li>
+            <li>
+              <a href="#contatti">Contatti</a>
+            </li>
+          </ul>
+        </nav>
+      </header>
+      <main class="ziu-split">
+        <h1 class="ziu-display ziu-lg ziu-name" aria-label="Giorgio Ziu">
+          <span>Giorgio</span>
+          <span class="ziu-name-row">
+            <span>Ziu</span>
+            <span class="ziu-name-bar" aria-hidden="true"></span>
+          </span>
+        </h1>
+        <ol class="ziu-results" aria-label="Risultati">
+          <li>
+            <span class="ziu-display ziu-md ziu-accent" data-ziu-misura="tempo">
+              0,00 s
+            </span>
+            <span class="ziu-mono">
+              Questa pagina, misurata adesso dal tuo browser
+            </span>
+          </li>
+          <li>
+            <a href="#lavori">
+              <span class="ziu-display ziu-md">5 volte più veloce</span>
+              <span class="ziu-mono">
+                LaMorell / la home risponde in 0,15 s invece di 0,8 s
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#lavori">
+              <span class="ziu-display ziu-md">51.122 prodotti</span>
+              <span class="ziu-mono">
+                Club Farma / catalogo aggiornato da solo ogni notte
+              </span>
+            </a>
+          </li>
+          <li>
+            <a href="#lavori">
+              <span class="ziu-display ziu-md">Il doppio su Google</span>
+              <span class="ziu-mono">
+                Club Farma / da 24.901 a 51.600 pagine trovate
+              </span>
+            </a>
+          </li>
+        </ol>
+      </main>
+    </div>
+    <div class="ziu-theme" role="group" aria-label="Tema">
+      <button data-theme-set="light" aria-pressed="true">
+        Bianco
+      </button>
+      <button data-theme-set="dark" aria-pressed="false">
+        Nero
+      </button>
+    </div>
+  </body>
 </html>
 
+<script>
+  const root = document.documentElement;
+  const buttons =
+    document.querySelectorAll<HTMLButtonElement>("[data-theme-set]");
+
+  buttons.forEach((b) =>
+    b.addEventListener("click", () => {
+      root.dataset.theme = b.dataset.themeSet;
+      buttons.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+    })
+  );
+
+  window.addEventListener("load", () =>
+    setTimeout(() => {
+      const nav = performance.getEntriesByType("navigation")[0] as
+        PerformanceNavigationTiming | undefined;
+      let ms = performance.now();
+      if (nav && nav.loadEventEnd > 0) {
+        ms = nav.loadEventEnd;
+      }
+      const text = (ms / 1000).toFixed(2).replace(".", ",") + " s";
+      document
+        .querySelectorAll("[data-ziu-misura='tempo']")
+        .forEach((el) => (el.textContent = text));
+    }, 0)
+  );
+</script>
+
 <style is:global>
-	body {
-		margin: 0;
-		background: var(--bg);
-		color: var(--fg);
-		font-family: var(--font-text);
-	}
-	.ziu-name {
-		font-family: var(--font-display);
-		font-weight: var(--display-weight);
-		letter-spacing: var(--display-tracking);
-		font-size: var(--fs-lg);
-		margin: 0;
-		padding: 16px;
-	}
+  * {
+    box-sizing: border-box;
+  }
+  html,
+  body {
+    margin: 0;
+    height: 100%;
+  }
+  body {
+    font-family: var(--font-text);
+    font-size: var(--fs-base);
+    line-height: 1.5;
+    background: var(--bg);
+    color: var(--fg);
+    overflow: hidden;
+  }
+  a {
+    color: inherit;
+  }
+  a:focus-visible {
+    outline: 2px solid var(--accent-ink);
+    outline-offset: 4px;
+  }
+
+  .ziu-display {
+    font-family: var(--font-display);
+    font-weight: var(--display-weight);
+    letter-spacing: var(--display-tracking);
+    line-height: 0.92;
+    margin: 0;
+  }
+  .ziu-lg {
+    font-size: var(--fs-lg);
+  }
+  .ziu-md {
+    font-size: var(--fs-md);
+    line-height: 1.05;
+  }
+  .ziu-mono {
+    font-family: var(--font-mono);
+    font-variant-ligatures: none;
+    font-size: 14px;
+    letter-spacing: 0.04em;
+  }
+  .ziu-accent {
+    color: var(--accent-ink);
+  }
+
+  .ziu-page {
+    height: 100dvh;
+    padding: calc(var(--fs-md) * 0.6) max(16px, 4vi);
+    display: grid;
+    grid-template-rows: auto 1fr;
+  }
+  .ziu-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+  }
+  .ziu-menu {
+    display: flex;
+    gap: calc(var(--fs-base) * 1.5);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .ziu-menu a {
+    text-decoration: none;
+  }
+  .ziu-menu a:hover,
+  .ziu-menu a:focus-visible {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 6px;
+    text-decoration-thickness: 2px;
+  }
+
+  .ziu-split {
+    display: grid;
+    grid-template-columns: 7fr 5fr;
+    gap: max(16px, 4vi);
+    align-items: end;
+    min-height: 0;
+  }
+  .ziu-split h1 {
+    padding-bottom: calc(var(--fs-md) * 0.4);
+  }
+  .ziu-name {
+    display: grid;
+    width: max-content;
+  }
+  .ziu-name-row {
+    display: flex;
+    align-items: flex-end;
+    gap: 0.12em;
+  }
+  .ziu-name-bar {
+    flex: 1;
+    height: 1ex;
+    margin-bottom: 0.11em;
+    background: var(--accent);
+  }
+
+  .ziu-results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    align-self: stretch;
+    display: grid;
+    align-content: end;
+  }
+  .ziu-results li {
+    display: grid;
+    gap: 6px;
+    padding-block: calc(var(--fs-md) * 0.35);
+    border-top: 1px solid var(--fg);
+  }
+  .ziu-results li:first-child {
+    border-top: 4px solid var(--accent);
+  }
+  .ziu-results a {
+    text-decoration: none;
+    display: grid;
+    gap: 6px;
+  }
+  .ziu-results a:hover .ziu-md,
+  .ziu-results a:focus-visible .ziu-md {
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 8px;
+    text-decoration-thickness: 3px;
+  }
+
+  @media (max-width: 1023px) {
+    body {
+      overflow: auto;
+    }
+    .ziu-page {
+      height: auto;
+      min-height: 100dvh;
+      padding-bottom: 72px;
+      row-gap: calc(var(--fs-md) * 0.6);
+    }
+    .ziu-top {
+      flex-wrap: wrap;
+    }
+    .ziu-split {
+      grid-template-columns: 1fr;
+      align-items: start;
+      align-content: space-between;
+    }
+  }
+
+  .ziu-theme {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 20;
+    display: flex;
+    gap: 6px;
+  }
+  .ziu-theme button {
+    font: 13px var(--font-mono);
+    cursor: pointer;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--bg);
+    color: var(--fg);
+    border: 1px solid var(--fg);
+  }
+  .ziu-theme button[aria-pressed="true"] {
+    background: var(--fg);
+    color: var(--bg);
+  }
 </style>
